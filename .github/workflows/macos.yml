@@ -23,14 +23,14 @@ jobs:
           -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
           -DCMAKE_OSX_DEPLOYMENT_TARGET=26.0
 
-      - name: Build VST3, Audio Unit and standalone app
-        run: cmake --build build --config Release --parallel 3 --target BOKEH_VST3 BOKEH_AU BOKEH_Standalone
+      - name: Build VST3 and Audio Unit
+        run: cmake --build build --config Release --parallel 3 --target BOKEH_VST3 BOKEH_AU
 
       - name: Check architectures, ad-hoc sign and package
         shell: bash
         run: |
           mkdir BOKEH
-          for bundle in VST3/BOKEH.vst3 AU/BOKEH.component Standalone/BOKEH.app; do
+          for bundle in VST3/BOKEH.vst3 AU/BOKEH.component; do
             source="build/src/BOKEH_artefacts/Release/$bundle"
             lipo "$source/Contents/MacOS/BOKEH" -verify_arch arm64 x86_64
             codesign --force --sign - "$source"

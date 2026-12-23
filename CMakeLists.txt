@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(BOKEH VERSION 0.1.0 LANGUAGES C CXX)
+project(BOKEH VERSION 0.8.2 LANGUAGES C CXX)
 
 if(MINGW)
     message(FATAL_ERROR "JUCE requires an MSVC-compatible Windows toolchain. Select Visual Studio in CLion's CMake profile.")
